@@ -1,0 +1,1360 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+		]
+	},
+	"buffers":
+	[
+		{
+			"contents": "-- =========================================\n-- DATABASE: course_registration\n-- =========================================\n\nCREATE DATABASE IF NOT EXISTS course_registration;\nUSE course_registration;\n\n-- =========================================\n-- 1. STUDENTS TABLE\n-- =========================================\nCREATE TABLE students (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    full_name VARCHAR(100) NOT NULL,\n    username VARCHAR(50) NOT NULL UNIQUE,\n    password VARCHAR(50) NOT NULL,\n    department VARCHAR(100),\n    level VARCHAR(20),\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- =========================================\n-- 2. COURSES TABLE\n-- =========================================\nCREATE TABLE courses (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    course_code VARCHAR(20) NOT NULL UNIQUE,\n    course_title VARCHAR(150) NOT NULL,\n    credit_unit INT DEFAULT 2,\n    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- =========================================\n-- 3. TIMETABLE TABLE\n-- (Defines schedule for each course)\n-- =========================================\nCREATE TABLE timetable (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    course_id INT NOT NULL,\n    day VARCHAR(20) NOT NULL,\n    start_time TIME NOT NULL,\n    end_time TIME NOT NULL,\n\n    FOREIGN KEY (course_id) REFERENCES courses(id)\n    ON DELETE CASCADE\n);\n\n-- =========================================\n-- 4. REGISTRATIONS TABLE\n-- (Student course selections)\n-- =========================================\nCREATE TABLE registrations (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    username VARCHAR(50) NOT NULL,\n    course_id INT NOT NULL,\n    registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n\n    FOREIGN KEY (course_id) REFERENCES courses(id)\n    ON DELETE CASCADE\n);\n\n-- =========================================\n-- INDEXES (for performance)\n-- =========================================\nCREATE INDEX idx_username ON registrations(username);\nCREATE INDEX idx_course_id ON registrations(course_id);\nCREATE INDEX idx_timetable_course ON timetable(course_id);\n\n    CREATE TABLE admins (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    username VARCHAR(50) NOT NULL UNIQUE,\n    password VARCHAR(50) NOT NULL\n);\n    INSERT INTO admins (username, password)\nVALUES ('admin', 'admin123');\n\n",
+			"file": "schema.sql",
+			"file_size": 2110,
+			"file_write_time": 134223622081075121,
+			"settings":
+			{
+				"buffer_size": 2266,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					2,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA/QcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					3,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AwAAAP0HAAAAAAAAAggAAAAAAAAAAAAAAggAAAAAAAAHCAAAAAAAAAAAAAD+BwAAAAAAAP4HAAAAAAAABAAAACAgICA",
+					"AQAAAAAAAAABAAAA/QcAAAAAAAD9BwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"paste",
+					null,
+					"AQAAAAMIAAAAAAAAjggAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAwgAAAAAAAADCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					5,
+					1,
+					"insert",
+					{
+						"characters": "\n"
+					},
+					"AgAAAI4IAAAAAAAAjwgAAAAAAAAAAAAAjwgAAAAAAACTCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAjggAAAAAAACOCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					6,
+					1,
+					"paste",
+					null,
+					"AQAAAJMIAAAAAAAA2AgAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAkwgAAAAAAACTCAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					7,
+					1,
+					"insert",
+					{
+						"characters": "\n\n"
+					},
+					"AgAAANgIAAAAAAAA2QgAAAAAAAAAAAAA2QgAAAAAAADaCAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAA2AgAAAAAAADYCAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "index.php",
+			"settings":
+			{
+				"buffer_size": 3283,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAwwkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					4,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAxAoAAAAAAADDCQAAPD9waHAKc2Vzc2lvbl9zdGFydCgpOwppbmNsdWRlKCJpbmNsdWRlcy9kYi5waHAiKTsKCiRlcnJvciA9ICIiOwoKaWYoaXNzZXQoJF9QT1NUWydsb2dpbiddKSl7CiAgICAkdXNlcm5hbWUgPSAkX1BPU1RbJ3VzZXJuYW1lJ107CiAgICAkcGFzc3dvcmQgPSAkX1BPU1RbJ3Bhc3N3b3JkJ107CgogICAgJHF1ZXJ5ID0gIlNFTEVDVCAqIEZST00gc3R1ZGVudHMgV0hFUkUgdXNlcm5hbWU9JyR1c2VybmFtZScgQU5EIHBhc3N3b3JkPSckcGFzc3dvcmQnIjsKICAgICRyZXN1bHQgPSBteXNxbGlfcXVlcnkoJGNvbm4sICRxdWVyeSk7CgogICAgaWYobXlzcWxpX251bV9yb3dzKCRyZXN1bHQpID4gMCl7CiAgICAgICAgJF9TRVNTSU9OWyd1c2VybmFtZSddID0gJHVzZXJuYW1lOwogICAgICAgIGhlYWRlcigiTG9jYXRpb246IGRhc2hib2FyZC5waHAiKTsKICAgIH0gZWxzZSB7CiAgICAgICAgJGVycm9yID0gIkludmFsaWQgdXNlcm5hbWUgb3IgcGFzc3dvcmQiOwogICAgfQp9Cj8+Cgo8IURPQ1RZUEUgaHRtbD4KPGh0bWwgbGFuZz0iZW4iPgo8aGVhZD4KICAgIDxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KICAgIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wIj4KICAgIDx0aXRsZT5TbWFydCBDb3Vyc2UgUmVnaXN0cmF0aW9uIFN5c3RlbTwvdGl0bGU+CgogICAgPCEtLSBCb290c3RyYXAgQ0ROIC0tPgogICAgPGxpbmsgaHJlZj0iaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9ib290c3RyYXBANS4zLjAvZGlzdC9jc3MvYm9vdHN0cmFwLm1pbi5jc3MiIHJlbD0ic3R5bGVzaGVldCI+CgogICAgPCEtLSBqUXVlcnkgQ0ROIC0tPgogICAgPHNjcmlwdCBzcmM9Imh0dHBzOi8vY29kZS5qcXVlcnkuY29tL2pxdWVyeS0zLjYuMC5taW4uanMiPjwvc2NyaXB0Pgo8L2hlYWQ+Cgo8Ym9keSBzdHlsZT0iYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KHJnYmEoMCwwLDAsMC42KSwgcmdiYSgwLDAsMCwwLjYpKSwgdXJsKCdhc3NldHMvaW1hZ2VzL2JnLmpwZycpOyBiYWNrZ3JvdW5kLXNpemU6IGNvdmVyOyBiYWNrZ3JvdW5kLXBvc2l0aW9uOiBjZW50ZXI7IGhlaWdodDogMTAwdmg7Ij4KCjxkaXYgY2xhc3M9ImNvbnRhaW5lciBkLWZsZXgganVzdGlmeS1jb250ZW50LWNlbnRlciBhbGlnbi1pdGVtcy1jZW50ZXIiIHN0eWxlPSJoZWlnaHQ6IDEwMHZoOyI+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIHNoYWRvdy1sZyIgc3R5bGU9IndpZHRoOiA0MDBweDsgYm9yZGVyLXJhZGl1czogMTVweDsiPgogICAgICAgIDxkaXYgY2xhc3M9ImNhcmQtYm9keSIgc3R5bGU9InBhZGRpbmc6IDMwcHg7Ij4KCiAgICAgICAgICAgIDxoMyBjbGFzcz0idGV4dC1jZW50ZXIgbWItNCIgc3R5bGU9ImZvbnQtd2VpZ2h0OiBib2xkOyI+Q291cnNlIFJlZ2lzdHJhdGlvbjwvaDM+CgogICAgICAgICAgICA8P3BocCBpZigkZXJyb3IgIT0gIiIpeyA/PgogICAgICAgICAgICAgICAgPGRpdiBjbGFzcz0iYWxlcnQgYWxlcnQtZGFuZ2VyIHRleHQtY2VudGVyIj48P3BocCBlY2hvICRlcnJvcjsgPz48L2Rpdj4KICAgICAgICAgICAgPD9waHAgfSA/PgoKICAgICAgICAgICAgPGZvcm0gbWV0aG9kPSJQT1NUIiBhY3Rpb249IiI+CiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJtYi0zIj4KICAgICAgICAgICAgICAgICAgICA8bGFiZWwgY2xhc3M9ImZvcm0tbGFiZWwiPlVzZXJuYW1lPC9sYWJlbD4KICAgICAgICAgICAgICAgICAgICA8aW5wdXQgdHlwZT0idGV4dCIgbmFtZT0idXNlcm5hbWUiIGNsYXNzPSJmb3JtLWNvbnRyb2wiIHJlcXVpcmVkPgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgPGRpdiBjbGFzcz0ibWItMyI+CiAgICAgICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzPSJmb3JtLWxhYmVsIj5QYXNzd29yZDwvbGFiZWw+CiAgICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9InBhc3N3b3JkIiBuYW1lPSJwYXNzd29yZCIgY2xhc3M9ImZvcm0tY29udHJvbCIgcmVxdWlyZWQ+CiAgICAgICAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9InN1Ym1pdCIgbmFtZT0ibG9naW4iIGNsYXNzPSJidG4gYnRuLXByaW1hcnkgdy0xMDAiIHN0eWxlPSJib3JkZXItcmFkaXVzOiAxMHB4OyI+TG9naW48L2J1dHRvbj4KICAgICAgICAgICAgPC9mb3JtPgoKICAgICAgICAgICAgPGRpdiBjbGFzcz0idGV4dC1jZW50ZXIgbXQtMyI+CiAgICAgICAgICAgICAgICA8c21hbGwgc3R5bGU9ImNvbG9yOiBncmF5OyI+U21hcnQgQ29uZmxpY3QtRnJlZSBSZWdpc3RyYXRpb24gU3lzdGVtPC9zbWFsbD4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICA8L2Rpdj4KPC9kaXY+Cgo8c2NyaXB0PgogICAgJChkb2N1bWVudCkucmVhZHkoZnVuY3Rpb24oKXsKICAgICAgICAkKCIuY2FyZCIpLmhpZGUoKS5mYWRlSW4oMTAwMCk7CiAgICB9KTsKPC9zY3JpcHQ+Cgo8L2JvZHk+CjwvaHRtbD4K",
+					"AQAAAAAAAAABAAAAAAAAAAAAAADDCQAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					6,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAJgsAAAAAAADECgAAPD9waHAKc2Vzc2lvbl9zdGFydCgpOwppbmNsdWRlKCJpbmNsdWRlcy9kYi5waHAiKTsKCiRlcnJvciA9ICIiOwoKaWYoaXNzZXQoJF9QT1NUWydsb2dpbiddKSl7CiAgICAkdXNlcm5hbWUgPSAkX1BPU1RbJ3VzZXJuYW1lJ107CiAgICAkcGFzc3dvcmQgPSAkX1BPU1RbJ3Bhc3N3b3JkJ107CgogICAgJHF1ZXJ5ID0gIlNFTEVDVCAqIEZST00gc3R1ZGVudHMgV0hFUkUgdXNlcm5hbWU9JyR1c2VybmFtZScgQU5EIHBhc3N3b3JkPSckcGFzc3dvcmQnIjsKICAgICRyZXN1bHQgPSBteXNxbGlfcXVlcnkoJGNvbm4sICRxdWVyeSk7CgogICAgaWYobXlzcWxpX251bV9yb3dzKCRyZXN1bHQpID4gMCl7CiAgICAgICAgJF9TRVNTSU9OWyd1c2VybmFtZSddID0gJHVzZXJuYW1lOwogICAgICAgIGhlYWRlcigiTG9jYXRpb246IGRhc2hib2FyZC5waHAiKTsKICAgICAgICBleGl0KCk7CiAgICB9IGVsc2UgewogICAgICAgICRlcnJvciA9ICJJbnZhbGlkIHVzZXJuYW1lIG9yIHBhc3N3b3JkIjsKICAgIH0KfQo/PgoKPCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CiAgICA8bWV0YSBjaGFyc2V0PSJVVEYtOCI+CiAgICA8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEuMCI+CiAgICA8dGl0bGU+U21hcnQgQ291cnNlIFJlZ2lzdHJhdGlvbiBTeXN0ZW08L3RpdGxlPgoKICAgIDwhLS0gQm9vdHN0cmFwIENETiAtLT4KICAgIDxsaW5rIGhyZWY9Imh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9ucG0vYm9vdHN0cmFwQDUuMy4wL2Rpc3QvY3NzL2Jvb3RzdHJhcC5taW4uY3NzIiByZWw9InN0eWxlc2hlZXQiPgoKICAgIDwhLS0galF1ZXJ5IENETiAtLT4KICAgIDxzY3JpcHQgc3JjPSJodHRwczovL2NvZGUuanF1ZXJ5LmNvbS9qcXVlcnktMy42LjAubWluLmpzIj48L3NjcmlwdD4KPC9oZWFkPgoKPGJvZHkgc3R5bGU9ImJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudChyZ2JhKDAsMCwwLDAuNjUpLCByZ2JhKDAsMCwwLDAuNjUpKSwgdXJsKCdhc3NldHMvaW1hZ2VzL2JnLmpwZycpOyBiYWNrZ3JvdW5kLXNpemU6IGNvdmVyOyBiYWNrZ3JvdW5kLXBvc2l0aW9uOiBjZW50ZXI7IGhlaWdodDogMTAwdmg7Ij4KCjxkaXYgY2xhc3M9ImNvbnRhaW5lciBkLWZsZXgganVzdGlmeS1jb250ZW50LWNlbnRlciBhbGlnbi1pdGVtcy1jZW50ZXIiIHN0eWxlPSJoZWlnaHQ6IDEwMHZoOyI+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIHNoYWRvdy1sZyIgc3R5bGU9IndpZHRoOiA0MjBweDsgYm9yZGVyLXJhZGl1czogMTVweDsiPgogICAgICAgIDxkaXYgY2xhc3M9ImNhcmQtYm9keSIgc3R5bGU9InBhZGRpbmc6IDMwcHg7Ij4KCiAgICAgICAgICAgIDxoMyBjbGFzcz0idGV4dC1jZW50ZXIgbWItMiIgc3R5bGU9ImZvbnQtd2VpZ2h0OiBib2xkOyI+Q291cnNlIFJlZ2lzdHJhdGlvbjwvaDM+CiAgICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LWNlbnRlciB0ZXh0LW11dGVkIG1iLTQiPlN0dWRlbnQgUG9ydGFsIExvZ2luPC9wPgoKICAgICAgICAgICAgPD9waHAgaWYoJGVycm9yICE9ICIiKXsgPz4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImFsZXJ0IGFsZXJ0LWRhbmdlciB0ZXh0LWNlbnRlciI+PD9waHAgZWNobyAkZXJyb3I7ID8+PC9kaXY+CiAgICAgICAgICAgIDw/cGhwIH0gPz4KCiAgICAgICAgICAgIDxmb3JtIG1ldGhvZD0iUE9TVCIgYWN0aW9uPSIiPgogICAgICAgICAgICAgICAgPGRpdiBjbGFzcz0ibWItMyI+CiAgICAgICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzPSJmb3JtLWxhYmVsIj5Vc2VybmFtZTwvbGFiZWw+CiAgICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9InRleHQiIG5hbWU9InVzZXJuYW1lIiBjbGFzcz0iZm9ybS1jb250cm9sIiByZXF1aXJlZD4KICAgICAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9Im1iLTMiPgogICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzcz0iZm9ybS1sYWJlbCI+UGFzc3dvcmQ8L2xhYmVsPgogICAgICAgICAgICAgICAgICAgIDxpbnB1dCB0eXBlPSJwYXNzd29yZCIgbmFtZT0icGFzc3dvcmQiIGNsYXNzPSJmb3JtLWNvbnRyb2wiIHJlcXVpcmVkPgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJzdWJtaXQiIG5hbWU9ImxvZ2luIiBjbGFzcz0iYnRuIGJ0bi1wcmltYXJ5IHctMTAwIiBzdHlsZT0iYm9yZGVyLXJhZGl1czogMTBweDsiPkxvZ2luPC9idXR0b24+CiAgICAgICAgICAgIDwvZm9ybT4KCiAgICAgICAgICAgIDxkaXYgY2xhc3M9InRleHQtY2VudGVyIG10LTMiPgogICAgICAgICAgICAgICAgPGEgaHJlZj0iYWRtaW4vaW5kZXgucGhwIiBjbGFzcz0iYnRuIGJ0bi1vdXRsaW5lLWRhcmsgYnRuLXNtIHctMTAwIj5BZG1pbiBMb2dpbjwvYT4KICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJ0ZXh0LWNlbnRlciBtdC0zIj4KICAgICAgICAgICAgICAgIDxzbWFsbCBzdHlsZT0iY29sb3I6IGdyYXk7Ij5TbWFydCBDb25mbGljdC1GcmVlIFJlZ2lzdHJhdGlvbiBTeXN0ZW08L3NtYWxsPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgIDwvZGl2Pgo8L2Rpdj4KCjxzY3JpcHQ+CiAgICAkKGRvY3VtZW50KS5yZWFkeShmdW5jdGlvbigpewogICAgICAgICQoIi5jYXJkIikuaGlkZSgpLmZhZGVJbigxMDAwKTsKICAgIH0pOwo8L3NjcmlwdD4KCjwvYm9keT4KPC9odG1sPgo",
+					"AQAAAAAAAAABAAAAAAAAAAAAAADECgAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					10,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA5gwAAAAAAAAmCwAAPD9waHAKc2Vzc2lvbl9zdGFydCgpOwppbmNsdWRlKCJpbmNsdWRlcy9kYi5waHAiKTsKCiRlcnJvciA9ICIiOwoKaWYoaXNzZXQoJF9QT1NUWydsb2dpbiddKSl7CiAgICAkdXNlcm5hbWUgPSAkX1BPU1RbJ3VzZXJuYW1lJ107CiAgICAkcGFzc3dvcmQgPSAkX1BPU1RbJ3Bhc3N3b3JkJ107CgogICAgJHF1ZXJ5ID0gIlNFTEVDVCAqIEZST00gc3R1ZGVudHMgV0hFUkUgdXNlcm5hbWU9JyR1c2VybmFtZScgQU5EIHBhc3N3b3JkPSckcGFzc3dvcmQnIjsKICAgICRyZXN1bHQgPSBteXNxbGlfcXVlcnkoJGNvbm4sICRxdWVyeSk7CgogICAgaWYobXlzcWxpX251bV9yb3dzKCRyZXN1bHQpID4gMCl7CiAgICAgICAgJF9TRVNTSU9OWyd1c2VybmFtZSddID0gJHVzZXJuYW1lOwogICAgICAgIGhlYWRlcigiTG9jYXRpb246IGRhc2hib2FyZC5waHAiKTsKICAgICAgICBleGl0KCk7CiAgICB9IGVsc2UgewogICAgICAgICRlcnJvciA9ICJJbnZhbGlkIHVzZXJuYW1lIG9yIHBhc3N3b3JkIjsKICAgIH0KfQo/PgoKPCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CiAgICA8bWV0YSBjaGFyc2V0PSJVVEYtOCI+CiAgICA8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEuMCI+CiAgICA8dGl0bGU+U21hcnQgQ291cnNlIFJlZ2lzdHJhdGlvbiBTeXN0ZW0gLSBLb2dpIFN0YXRlIFBvbHl0ZWNobmljPC90aXRsZT4KCiAgICA8IS0tIEJvb3RzdHJhcCBDRE4gLS0+CiAgICA8bGluayBocmVmPSJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvbnBtL2Jvb3RzdHJhcEA1LjMuMC9kaXN0L2Nzcy9ib290c3RyYXAubWluLmNzcyIgcmVsPSJzdHlsZXNoZWV0Ij4KCiAgICA8IS0tIGpRdWVyeSBDRE4gLS0+CiAgICA8c2NyaXB0IHNyYz0iaHR0cHM6Ly9jb2RlLmpxdWVyeS5jb20vanF1ZXJ5LTMuNi4wLm1pbi5qcyI+PC9zY3JpcHQ+CjwvaGVhZD4KCjxib2R5IHN0eWxlPSJiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQocmdiYSgwLDAsMCwwLjcwKSwgcmdiYSgwLDAsMCwwLjcwKSksIHVybCgnYXNzZXRzL2ltYWdlcy9rb2dpLXBvbHl0ZWNobmljLmpwZycpOyBiYWNrZ3JvdW5kLXNpemU6IGNvdmVyOyBiYWNrZ3JvdW5kLXBvc2l0aW9uOiBjZW50ZXI7IGhlaWdodDogMTAwdmg7Ij4KCjwhLS0gQWRtaW4gTG9naW4gQnV0dG9uIC0tPgo8ZGl2IHN0eWxlPSJwb3NpdGlvbjogYWJzb2x1dGU7IHRvcDogMjBweDsgcmlnaHQ6IDIwcHg7Ij4KICAgIDxhIGhyZWY9ImFkbWluL2luZGV4LnBocCIgY2xhc3M9ImJ0biBidG4tb3V0bGluZS1saWdodCBidG4tc20iPkFkbWluIExvZ2luPC9hPgo8L2Rpdj4KCjxkaXYgY2xhc3M9ImNvbnRhaW5lciBkLWZsZXgganVzdGlmeS1jb250ZW50LWNlbnRlciBhbGlnbi1pdGVtcy1jZW50ZXIiIHN0eWxlPSJoZWlnaHQ6IDEwMHZoOyI+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIHNoYWRvdy1sZyIgc3R5bGU9IndpZHRoOiA0MzBweDsgYm9yZGVyLXJhZGl1czogMTVweDsgYmFja2Ryb3AtZmlsdGVyOiBibHVyKDhweCk7Ij4KICAgICAgICA8ZGl2IGNsYXNzPSJjYXJkLWJvZHkiIHN0eWxlPSJwYWRkaW5nOiAzMHB4OyI+CgogICAgICAgICAgICA8aDMgY2xhc3M9InRleHQtY2VudGVyIG1iLTEiIHN0eWxlPSJmb250LXdlaWdodDogYm9sZDsiPktvZ2kgU3RhdGUgUG9seXRlY2huaWM8L2gzPgogICAgICAgICAgICA8aDUgY2xhc3M9InRleHQtY2VudGVyIG1iLTQgdGV4dC1tdXRlZCI+Q291cnNlIFJlZ2lzdHJhdGlvbiBQb3J0YWw8L2g1PgoKICAgICAgICAgICAgPD9waHAgaWYoJGVycm9yICE9ICIiKXsgPz4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImFsZXJ0IGFsZXJ0LWRhbmdlciB0ZXh0LWNlbnRlciI+PD9waHAgZWNobyAkZXJyb3I7ID8+PC9kaXY+CiAgICAgICAgICAgIDw/cGhwIH0gPz4KCiAgICAgICAgICAgIDxmb3JtIG1ldGhvZD0iUE9TVCIgYWN0aW9uPSIiPgogICAgICAgICAgICAgICAgPGRpdiBjbGFzcz0ibWItMyI+CiAgICAgICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzPSJmb3JtLWxhYmVsIj5Vc2VybmFtZTwvbGFiZWw+CiAgICAgICAgICAgICAgICAgICAgPGlucHV0IHR5cGU9InRleHQiIG5hbWU9InVzZXJuYW1lIiBjbGFzcz0iZm9ybS1jb250cm9sIiByZXF1aXJlZD4KICAgICAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9Im1iLTMiPgogICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzcz0iZm9ybS1sYWJlbCI+UGFzc3dvcmQ8L2xhYmVsPgogICAgICAgICAgICAgICAgICAgIDxpbnB1dCB0eXBlPSJwYXNzd29yZCIgbmFtZT0icGFzc3dvcmQiIGNsYXNzPSJmb3JtLWNvbnRyb2wiIHJlcXVpcmVkPgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJzdWJtaXQiIG5hbWU9ImxvZ2luIiBjbGFzcz0iYnRuIGJ0bi1wcmltYXJ5IHctMTAwIiBzdHlsZT0iYm9yZGVyLXJhZGl1czogMTBweDsiPkxvZ2luPC9idXR0b24+CiAgICAgICAgICAgIDwvZm9ybT4KCiAgICAgICAgICAgIDxkaXYgY2xhc3M9InRleHQtY2VudGVyIG10LTMiPgogICAgICAgICAgICAgICAgPHNtYWxsIHN0eWxlPSJjb2xvcjogI2RkZDsiPlNtYXJ0IENvbmZsaWN0LUZyZWUgQ291cnNlIFJlZ2lzdHJhdGlvbiBTeXN0ZW08L3NtYWxsPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgIDwvZGl2Pgo8L2Rpdj4KCjxzY3JpcHQ+CiAgICAkKGRvY3VtZW50KS5yZWFkeShmdW5jdGlvbigpewogICAgICAgICQoIi5jYXJkIikuaGlkZSgpLmZhZGVJbigxMDAwKTsKICAgIH0pOwo8L3NjcmlwdD4KCjwvYm9keT4KPC9odG1sPg",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAmCwAAAAAAAAAAAAAAAPC/"
+				],
+				[
+					17,
+					1,
+					"left_delete",
+					null,
+					"AQAAAP8LAAAAAAAA/wsAAAAAAAATAAAAU21hcnQgQ29uZmxpY3QtRnJlZQ",
+					"AQAAAAAAAAABAAAA/wsAAAAAAAASDAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "dashboard.php",
+			"settings":
+			{
+				"buffer_size": 3850,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAACg8AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "register.php",
+			"settings":
+			{
+				"buffer_size": 3393,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAQQ0AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "timetable.php",
+			"settings":
+			{
+				"buffer_size": 3138,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAQgwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "logout.php",
+			"settings":
+			{
+				"buffer_size": 187,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAuwAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "includes/db.php",
+			"settings":
+			{
+				"buffer_size": 240,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "includes/header.php",
+			"settings":
+			{
+				"buffer_size": 1205,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAtQQAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "includes/footer.php",
+			"settings":
+			{
+				"buffer_size": 445,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAvQEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "includes/auth.php",
+			"settings":
+			{
+				"buffer_size": 271,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAADwEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "includes/functions.php",
+			"settings":
+			{
+				"buffer_size": 1816,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAGAcAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "ajax/check_conflict.php",
+			"settings":
+			{
+				"buffer_size": 501,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA9QEAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "ajax/register_course.php",
+			"settings":
+			{
+				"buffer_size": 756,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA9AIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "ajax/drop_course.php",
+			"settings":
+			{
+				"buffer_size": 747,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA6wIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "admin/index.php",
+			"settings":
+			{
+				"buffer_size": 2387,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAUwkAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "admin/dashboard.php",
+			"settings":
+			{
+				"buffer_size": 3300,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA5AwAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "admin/manage_courses.php",
+			"settings":
+			{
+				"buffer_size": 4063,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAA3w8AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "admin/manage_students.php",
+			"settings":
+			{
+				"buffer_size": 4698,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAWhIAAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		},
+		{
+			"file": "admin/manage_timetable.php",
+			"settings":
+			{
+				"buffer_size": 4001,
+				"encoding": "UTF-8",
+				"line_ending": "Windows"
+			},
+			"undo_stack":
+			[
+				[
+					1,
+					1,
+					"paste",
+					null,
+					"AQAAAAAAAAAAAAAAoQ8AAAAAAAAAAAAA",
+					"AQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPC/"
+				]
+			]
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"file_history":
+	[
+		"/C/xampp/htdocs/elearning-system/student/logout.php",
+		"/C/xampp/htdocs/elearning-system/student/progress.php",
+		"/C/xampp/htdocs/elearning-system/student/results.php",
+		"/C/xampp/htdocs/elearning-system/student/submit_quiz.php",
+		"/C/xampp/htdocs/elearning-system/student/take_quiz.php",
+		"/C/xampp/htdocs/elearning-system/student/courses.php",
+		"/C/xampp/htdocs/elearning-system/student/dashboard.php",
+		"/C/xampp/htdocs/elearning-system/student/login.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/logout.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/results.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/view_students.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/create_quiz.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/upload_material.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/create_course.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/dashboard.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/login.php",
+		"/C/xampp/htdocs/elearning-system/admin/logout.php",
+		"/C/xampp/htdocs/elearning-system/admin/reports.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_courses.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_users.php",
+		"/C/xampp/htdocs/elearning-system/admin/dashboard.php",
+		"/C/xampp/htdocs/elearning-system/admin/login.php",
+		"/C/xampp/htdocs/elearning-system/config/db.php",
+		"/C/xampp/htdocs/elearning-system/index.php",
+		"/C/xampp/htdocs/elearning-system/admin/upload_material.php",
+		"/C/xampp/htdocs/elearning-system/admin/add_course.php",
+		"/C/xampp/htdocs/elearning-system/admin/results.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_quiz.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_materials.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_materials",
+		"/C/xampp/htdocs/elearning-system/auth/logout.php",
+		"/C/xampp/htdocs/elearning-system/auth/student_login.php",
+		"/C/xampp/htdocs/elearning-system/auth/lecturer_login.php",
+		"/C/xampp/htdocs/elearning-system/auth/admin_login.php",
+		"/C/xampp/htdocs/elearning-system/config.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/result_management.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/student_progress.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/quizzes.php",
+		"/C/xampp/htdocs/elearning-system/lecturer/manage_assignments.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_results.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_lecturers.php",
+		"/C/xampp/htdocs/elearning-system/admin/manage_students.php",
+		"/C/xampp/htdocs/elearning-system/config/session.php",
+		"/C/xampp/htdocs/elearning-system/includes/sidebar.php",
+		"/C/xampp/htdocs/elearning-system/includes/navbar.php",
+		"/C/xampp/htdocs/elearning-system/includes/footer.php",
+		"/C/xampp/htdocs/elearning-system/includes/header.php",
+		"/C/xampp/htdocs/e-learning-management-system/lecturer/dashboard.php",
+		"/C/xampp/htdocs/e-learning-management-system/admin/settings.php",
+		"/C/xampp/htdocs/e-learning-management-system/admin/reports.php",
+		"/C/xampp/htdocs/e-learning-management-system/admin/manage_results.php",
+		"/C/xampp/htdocs/e-learning-management-system/admin/manage_courses.php",
+		"/C/xampp/htdocs/e-learning-management-system/admin/manage_users.php",
+		"/C/xampp/htdocs/e-learning-management-system/admin/dashboard.php",
+		"/C/xampp/htdocs/e-learning-management-system/logout.php",
+		"/C/xampp/htdocs/e-learning-management-system/register.php",
+		"/C/xampp/htdocs/e-learning-management-system/elearning_db.sql",
+		"/C/xampp/htdocs/e-learning-management-system/includes/db.php",
+		"/C/xampp/htdocs/e-learning-management-system/login.php",
+		"/C/xampp/htdocs/e-learning-management-system/index.php",
+		"/C/xampp/htdocs/attendance-system/students.csv",
+		"/C/xampp/htdocs/attendance-system/lecturer/courses.php",
+		"/C/xampp/htdocs/attendance-system/lecturer/view_attendance.php",
+		"/C/xampp/htdocs/attendance-system/lecturer/mark_attendance.php",
+		"/C/xampp/htdocs/attendance-system/lecturer/login.php",
+		"/C/xampp/htdocs/attendance-system/lecturer/dashboard.php",
+		"/C/xampp/htdocs/attendance-system/admin/reports.php",
+		"/C/xampp/htdocs/attendance-system/admin/assign_students.php",
+		"/C/xampp/htdocs/attendance-system/admin/assign_courses.php",
+		"/C/xampp/htdocs/attendance-system/admin/manage_students.php",
+		"/C/xampp/htdocs/attendance-system/admin/upload_students.php",
+		"/C/xampp/htdocs/attendance-system/admin/manage_lecturers.php",
+		"/C/xampp/htdocs/attendance-system/admin/add_lecturer.php",
+		"/C/xampp/htdocs/attendance-system/admin/add_course.php",
+		"/C/xampp/htdocs/attendance-system/admin/dashboard.php",
+		"/C/xampp/htdocs/attendance-system/admin/login.php",
+		"/C/xampp/htdocs/attendance-system/contact.php",
+		"/C/xampp/htdocs/attendance-system/about.php",
+		"/C/xampp/htdocs/attendance-system/index.php",
+		"/C/xampp/htdocs/attendance-system/config/db.php",
+		"/C/xampp/htdocs/attendance-system/includes/footer.php",
+		"/C/xampp/htdocs/attendance-system/includes/header.php",
+		"/C/xampp/htdocs/attendance-system/lecturer/save_attendance.php",
+		"/C/xampp/htdocs/attendance-system/logout.php",
+		"/C/xampp/htdocs/attendance-system/admin/assign_course.php",
+		"/C/xampp/htdocs/attendance-system/admin/manage_courses.php",
+		"/C/xampp/htdocs/attendance-system/login_process.php",
+		"/C/xampp/htdocs/attendance-system/login.php",
+		"/C/xampp/htdocs/attendance-system/role_redirect.php",
+		"/C/xampp/htdocs/ssps/engine/predictor.php",
+		"/C/xampp/htdocs/ssps/admin/upload_csv.php",
+		"/C/xampp/htdocs/ssps/admin/run_prediction.php",
+		"/C/xampp/htdocs/ssps/admin/students.php",
+		"/C/xampp/htdocs/ssps/admin/print_report.php",
+		"/C/xampp/htdocs/ssps/admin/report.php",
+		"/C/xampp/htdocs/ssps/admin/dashboard.php",
+		"/C/xampp/htdocs/ssps/DATABASE",
+		"/C/xampp/htdocs/ssps/config/db.php",
+		"/C/xampp/htdocs/ssps/logout.php",
+		"/C/xampp/htdocs/ssps/register.php",
+		"/C/xampp/htdocs/ssps/login.php",
+		"/C/xampp/htdocs/ssps/index.php",
+		"/C/xampp/htdocs/student_success_prediction_system/index.php",
+		"/C/xampp/htdocs/student_success_prediction_system/student.csv",
+		"/C/xampp/htdocs/student_success_prediction_system/python/model.pkl",
+		"/C/xampp/htdocs/student_success_prediction_system/python/train_model.py",
+		"/C/xampp/htdocs/student_success_prediction_system/python/predict.py",
+		"/C/xampp/htdocs/student_success_prediction_system/Result.php",
+		"/C/xampp/htdocs/student_success_prediction_system/Dashboard.php",
+		"/C/xampp/htdocs/student_success_prediction_system/Logout",
+		"/C/xampp/htdocs/student_success_prediction_system/Register.php",
+		"/C/xampp/htdocs/student_success_prediction_system/predict.php",
+		"/C/xampp/htdocs/student_success_prediction_system/admin/settings.php",
+		"/C/xampp/htdocs/student_success_prediction_system/admin/behavioral_records.php",
+		"/C/xampp/htdocs/student_success_prediction_system/admin/academic_records.php",
+		"/C/xampp/htdocs/student_success_prediction_system/admin/manage_students.php",
+		"/C/xampp/htdocs/student_success_prediction_system/admin/dashboard.php",
+		"/C/xampp/htdocs/student_success_prediction_system/login.php",
+		"/C/xampp/htdocs/student_success_prediction_system/Includes/auth.php",
+		"/C/xampp/htdocs/student_success_prediction_system/Includes/db.php",
+		"/C/xampp/htdocs/student_success_prediction_system/admin/reports.php",
+		"/C/xampp/htdocs/student_success_system/templates/index.html",
+		"/C/xampp/htdocs/student_success_system/requirements.txt",
+		"/C/xampp/htdocs/student_success_system/app.py",
+		"/C/xampp/htdocs/cloud-lms/forum/comments.php",
+		"/C/xampp/htdocs/cloud-lms/forum/like.php",
+		"/C/xampp/htdocs/cloud-lms/chat/send_message.php",
+		"/C/xampp/htdocs/cloud-lms/chat/load_messages.php"
+	],
+	"find":
+	{
+		"height": 43.0
+	},
+	"find_in_files":
+	{
+		"height": 0.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+			">",
+			"name",
+			"CREATE",
+			">",
+			"FULL",
+			">\n",
+			">",
+			"<?php\nsession_start();\nif (move_uploaded_file($passport[\"tmp_name\"], $target_file)) {\n    $_SESSION['fullname'] = $fullname;\n    $_SESSION['passport'] = $passport_name;\n\n    header(\"Location: user_dashboard.php\");\n    exit();\n}\nif ($_SERVER[\"REQUEST_METHOD\"] == \"POST\") {\n    $fullname = $_POST['fullname'];\n    $email = $_POST['email'];\n    $matric = $_POST['matric'];\n    $phone = $_POST['phone'];\n    $status = $_POST['status'];\n    $password = $_POST['password'];\n    $confirm = $_POST['confirm_password'];\n\n    if ($password !== $confirm) {\n        die(\"Error: Passwords do not match.\");\n    }\n\n    $passport = $_FILES['passport'];\n    $target_dir = \"uploads/\";\n    $passport_name = uniqid() . \"_\" . basename($passport[\"name\"]);\n    $target_file = $target_dir . $passport_name;\n\n    if (move_uploaded_file($passport[\"tmp_name\"], $target_file)) {\n        echo \"<h3>Registration Successful!</h3>\";\n        echo \"<p>Welcome, <strong>$fullname</strong> ($status)</p>\";\n        echo \"<img src='$target_file' alt='Passport' style='width:150px;height:150px;border-radius:10px;'>\";\n    } else {\n        echo \"Failed to upload passport.\";\n    }\n}\n?>",
+			"register",
+			"pre",
+			"php.ini",
+			"$tar_dir",
+			"const questions"
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "schema.sql",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2266,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								2266
+							]
+						],
+						"settings":
+						{
+							"auto_name": "",
+							"syntax": "Packages/SQL/SQL.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 2007.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "index.php",
+					"selected": true,
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3283,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3071,
+								3071
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 1224.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "dashboard.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3850,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3850,
+								3850
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 3009.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 18,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "register.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3393,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3393,
+								3393
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 3723.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 17,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "timetable.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3138,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3138,
+								3138
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 3145.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 16,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "logout.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 187,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								187,
+								187
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 15,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 6,
+					"file": "includes/db.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 240,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								240,
+								240
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 14,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 7,
+					"file": "includes/header.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1205,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1205,
+								1205
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 867.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 13,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 8,
+					"file": "includes/footer.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 445,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								445,
+								445
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 12,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 9,
+					"file": "includes/auth.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 271,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								271,
+								271
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 11,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 10,
+					"file": "includes/functions.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1816,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1816,
+								1816
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 2193.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 10,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 11,
+					"file": "ajax/check_conflict.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 501,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								501,
+								501
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 391.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 9,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 12,
+					"file": "ajax/register_course.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 756,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								756,
+								756
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 731.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 8,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 13,
+					"file": "ajax/drop_course.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 747,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								747,
+								747
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 935.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 7,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 14,
+					"file": "admin/index.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2387,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								2387,
+								2387
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 2125.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 15,
+					"file": "admin/dashboard.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3300,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3300,
+								3300
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 3757.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 6,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 16,
+					"file": "admin/manage_courses.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4063,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								4063,
+								4063
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 4233.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 5,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 17,
+					"file": "admin/manage_students.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4698,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								4698,
+								4698
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"stack_multiselect": false,
+					"type": "text"
+				},
+				{
+					"buffer": 18,
+					"file": "admin/manage_timetable.php",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4001,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								4001,
+								4001
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/PHP/PHP.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 5287.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"stack_multiselect": false,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 43.0
+	},
+	"input":
+	{
+		"height": 0.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.find_results":
+	{
+		"height": 0.0,
+		"history":
+		[
+		]
+	},
+	"pinned_build_system": "",
+	"project": "COURSEREGISTRATION.sublime-project",
+	"replace":
+	{
+		"height": 82.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 150.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
